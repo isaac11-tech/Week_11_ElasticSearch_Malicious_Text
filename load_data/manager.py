@@ -1,24 +1,23 @@
-from load_data.elastic_search import ElasticSearch
+from load_data.elastic_service import ElasticService
 from load_data.load_csv import LoadCsv
 
 
 class Management:
 
     def __init__(self):
-        self.ec = ec = ElasticSearch("tweet")
+        self.ec = ElasticService()
 
 
     def load_data(self):
-        #get the mapping for the data
-        m = Management.get_mapping_project()
+
         #creating index
-        self. ec.create_index(m)
+        self. ec.create_index()
         #load the csv
         loader = LoadCsv("../ data/tweets_injected 3.csv")
         #get the dictionary
-        dic = loader.load_csv()
+        doc = loader.load_csv()
         #insert data
-        self.ec.insert(dic)
+        self.ec.load_to_elastic(doc,100)
 
 
 
